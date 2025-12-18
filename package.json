@@ -1,0 +1,39 @@
+{
+  "name": "winter-portal",
+  "version": "0.1.0",
+  "description": "Boilerplate portal providing serverless, auth, and event driven architecture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:lambdas": "node scripts/build-lambdas.mjs",
+    "build:web": "cd packages/web && npm install && npm run build",
+    "tf:infra": "cross-env AWS_PROFILE=AdministratorAccess-961694293859 terraform -chdir=infra apply",
+    "dev": "npm run build:lambdas && npm run tf:infra plan",
+    "tf:init": "npm run tf:infra init",
+    "tf:plan": "npm run build:lambdas && npm run tf:infra plan",
+    "tf:apply": "npm run build:lambdas && npm run tf:infra apply",
+    "tf:destroy": "npm run tf:infra destroy",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint \"packages/**/*.{ts,tsx}\" --max-warnings=0"
+  },
+  "dependencies": {
+    "@aryalabs/openauth": "^0.7.1",
+    "@aws-sdk/client-dynamodb": "^3.705.0",
+    "@aws-sdk/client-eventbridge": "^3.705.0",
+    "@aws-sdk/lib-dynamodb": "^3.705.0",
+    "hono": "^4.6.12",
+    "valibot": "^1.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.2",
+    "@typescript-eslint/eslint-plugin": "^8.14.0",
+    "@typescript-eslint/parser": "^8.14.0",
+    "esbuild": "^0.24.0",
+    "eslint": "^9.13.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-react": "^7.37.1",
+    "typescript": "^5.9.3",
+    "cross-env": "^7.0.3"
+  }
+}
